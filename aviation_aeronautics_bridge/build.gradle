@@ -1,0 +1,38 @@
+plugins {
+	id 'java'
+	id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = project.mod_version
+group = project.mod_group
+base.archivesName = project.mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+	version = project.neo_version
+}
+
+// Other mods are referenced ONLY at compile time (compileOnly) and are never bundled into the jar.
+// Aviation is "All Rights Reserved", so its jar must not be redistributed: libs/*.jar is gitignored.
+dependencies {
+	compileOnly files(
+		'libs/aviation-1.8.3.jar',
+		'libs/synaxis-1.6.3.jar',
+		'libs/sable-neoforge-1.21.1-2.0.6.jar',
+		'libs/aeronautics-neoforge-1.21.1-1.3.0.jar'
+	)
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 21
+}
+
+processResources {
+	var props = [mod_id: project.mod_id, mod_version: project.mod_version]
+	inputs.properties props
+	filesMatching('META-INF/neoforge.mods.toml') {
+		expand props
+	}
+}

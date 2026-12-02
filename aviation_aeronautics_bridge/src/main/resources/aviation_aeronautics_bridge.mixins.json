@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.ganich.aeronauticsbridge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["AeronauticsPropellerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
